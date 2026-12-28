@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特色美食｜北港小鎮大冒險</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    color: #f6e7ce;
+    line-height: 1.9;
+       background:
+        linear-gradient(rgba(25,17,11,.45), rgba(25,17,11,.6)),
+        url("images/food-background.jpg") center/cover fixed,
+        #17130f;
+}
+
+.wrap {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 6% 70px;
+}
+
+.back {
+    display: inline-block;
+    color: #f8e8c9;
+    text-decoration: none;
+    border: 1px solid #a88758;
+    padding: 8px 22px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #a66c38;
+}
+
+header {
+    text-align: center;
+    margin: 40px 0 30px;
+}
+
+header h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    color: #f0d4a2;
+    letter-spacing: 8px;
+}
+
+header p {
+    color: #e2c9a1;
+    letter-spacing: 3px;
+}
+
+/* 景點快速選單 */
+
+.spots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 50px;
+}
+
+.spots a {
+    color: #f6e7ce;
+    text-decoration: none;
+    background: rgba(103,49,25,.85);
+    border: 1px solid #d7b77d;
+    padding: 10px 22px;
+    transition: .3s;
+}
+
+.spots a:hover {
+    background: #a66c38;
+    box-shadow: 0 0 20px #d8a95b;
+}
+
+/* 景點卡片 */
+
+.spot {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    background: rgba(58,37,24,.9);
+    border: 1px solid #a88758;
+    margin-bottom: 40px;
+    scroll-margin-top: 20px;
+}
+
+.spot:nth-of-type(even) .photo {
+    order: 2;
+}
+
+/* 照片區：找不到照片時會顯示圖示 */
+
+.photo {
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    background: linear-gradient(135deg, #32130e, #842d1e, #29100c);
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info {
+    padding: 30px;
+}
+
+.info h2 {
+    color: #f4dfb5;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.info p {
+    margin-bottom: 14px;
+}
+
+.highlight-title {
+    color: #e2c9a1;
+    font-weight: bold;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.tags li {
+    border: 1px solid #d6ae67;
+    border-radius: 20px;
+    padding: 2px 14px;
+    font-size: 14px;
+}
+
+footer {
+    border-top: 1px solid #a88758;
+    padding-top: 25px;
+    font-size: 14px;
+    color: #d7c3a4;
+}
+
+footer ul {
+    margin: 8px 0 30px 20px;
+}
+
+.bottom {
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    .spot {
+        grid-template-columns: 1fr;
+    }
+
+    .spot:nth-of-type(even) .photo {
+        order: 0;
+    }
+
+    .photo {
+        min-height: 210px;
+    }
+}
+/* 上方選單 */
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: transparent;
+}
+
+.site-nav a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 4px 16px;
+    border: 1px solid #a88758;
+}
+
+.site-nav a:hover {
+    background: rgba(166,108,56,.35);
+}
+
+.site-nav a.active {
+    border-width: 2px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 上方選單 -->
+<nav class="site-nav">
+    <a href="index.html#menu">首頁</a>
+    <a href="history.html">歷史與起源</a>
+    <a href="attractions.html">景點探索</a>
+    <a href="architecture.html">古蹟建築</a>
+    <a href="festival.html">節慶與民俗</a>
+    <a href="food.html" class="active">特色美食</a>
+    <a href="me.html">關於我</a>
+</nav>
+
+<div class="wrap">
+
+    <header>
+        <h1>特色美食</h1>
+        <p>用味蕾探索北港</p>
+    </header>
+
+    <nav class="spots">
+        <a href="#duck">① 北港鴨肉飯</a>
+        <a href="#tangyuan">② 北港圓仔湯</a>
+        <a href="#fishmaw">③ 假魚肚羹</a>
+    </nav>
+
+    <main>
+
+        <article class="spot" id="duck">
+            <div class="photo">
+                🍚
+                <img src="images/food-01.jpg" alt="北港鴨肉飯" onerror="this.remove()">
+            </div>
+            <div class="info">
+                <h2>① 北港鴨肉飯</h2>
+                <p>鴨肉飯是北港相當常見的在地小吃，也是許多遊客來到北港會品嚐的美食。</p>
+                <p>將鴨肉切片後鋪在白飯上，搭配肉汁或醬汁，呈現鴨肉本身的香氣與鹹香滋味。部分店家也會搭配鴨肉湯、下水湯等餐點，形成具有地方特色的傳統料理。</p>
+                <p class="highlight-title">美食特色</p>
+                <ul class="tags">
+                    <li>鴨肉鮮嫩</li>
+                    <li>肉汁香氣</li>
+                    <li>傳統家常風味</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="spot" id="tangyuan">
+            <div class="photo">
+                🍡
+                <img src="images/food-02.jpg" alt="北港圓仔湯" onerror="this.remove()">
+            </div>
+            <div class="info">
+                <h2>② 北港圓仔湯</h2>
+                <p>北港圓仔湯是具有在地歷史的傳統甜品，使用糯米製作圓仔，搭配紅豆、綠豆、花生及脆圓等配料。</p>
+                <p>圓仔口感Q彈，能夠依照季節選擇熱湯或冰品，是北港老街值得品嚐的傳統甜點。</p>
+                <p>其中，北港圓仔湯老店已有超過一甲子的歷史，從早期在朝天宮廟埕前擺攤，到現在由第三代共同經營，展現傳統美食的延續與傳承。</p>
+                <p class="highlight-title">美食特色</p>
+                <ul class="tags">
+                    <li>手工圓仔</li>
+                    <li>Q彈口感</li>
+                    <li>傳統甜湯</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="spot" id="fishmaw">
+            <div class="photo">
+                🍲
+                <img src="images/food-03.jpg" alt="假魚肚羹" onerror="this.remove()">
+            </div>
+            <div class="info">
+                <h2>③ 北港假魚肚羹</h2>
+                <p>假魚肚羹是北港具有特色的傳統小吃。</p>
+                <p>早期因為魚肚價格較高，一般家庭不容易負擔，因此有人利用曬乾後再油炸的豬皮代替魚肚，製作出類似魚肚的口感，因而有了「假魚肚」這個名稱。</p>
+                <p>料理通常搭配羹湯、筍絲及其他配料，呈現濃郁的傳統古早味，也反映早期居民運用食材、創造料理的生活智慧。</p>
+                <p class="highlight-title">美食特色</p>
+                <ul class="tags">
+                    <li>油炸豬皮</li>
+                    <li>傳統羹湯</li>
+                    <li>庶民飲食文化</li>
+                </ul>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>資料來源：</p>
+        <ul>
+            <li>慢遊雲林－北港圓仔湯</li>
+            <li>慢遊雲林－北港在地美食</li>
+            <li>食尚玩家－北港老街七攤老字號美食</li>
+        </ul>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>節慶與民俗｜北港小鎮大冒險</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    color: #f6e7ce;
+    line-height: 1.9;
+    background:
+        linear-gradient(rgba(25,17,11,.82), rgba(25,17,11,.92)),
+        url("images/temple.jpg") center/cover fixed,
+        #17130f;
+}
+
+.wrap {
+    max-width: 1050px;
+    margin: auto;
+    padding: 40px 6% 70px;
+}
+
+.back {
+    display: inline-block;
+    color: #f8e8c9;
+    text-decoration: none;
+    border: 1px solid #a88758;
+    padding: 8px 22px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.back:hover {
+    background: #a66c38;
+}
+
+header {
+    text-align: center;
+    margin: 40px 0 30px;
+}
+
+header h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    color: #f0d4a2;
+    letter-spacing: 8px;
+}
+
+header p {
+    color: #e2c9a1;
+    letter-spacing: 3px;
+}
+
+/* 景點快速選單 */
+
+.spots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 50px;
+}
+
+.spots a {
+    color: #f6e7ce;
+    text-decoration: none;
+    background: rgba(103,49,25,.85);
+    border: 1px solid #d7b77d;
+    padding: 10px 22px;
+    transition: .3s;
+}
+
+.spots a:hover {
+    background: #a66c38;
+    box-shadow: 0 0 20px #d8a95b;
+}
+
+/* 景點卡片 */
+
+.spot {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    background: rgba(58,37,24,.9);
+    border: 1px solid #a88758;
+    margin-bottom: 40px;
+    scroll-margin-top: 20px;
+}
+
+.spot:nth-of-type(even) .photo {
+    order: 2;
+}
+
+/* 照片區：找不到照片時會顯示圖示 */
+
+.photo {
+    position: relative;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    background: linear-gradient(135deg, #32130e, #842d1e, #29100c);
+}
+
+.photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info {
+    padding: 30px;
+}
+
+.info h2 {
+    color: #f4dfb5;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.info p {
+    margin-bottom: 14px;
+}
+
+.highlight-title {
+    color: #e2c9a1;
+    font-weight: bold;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+}
+
+.tags li {
+    border: 1px solid #d6ae67;
+    border-radius: 20px;
+    padding: 2px 14px;
+    font-size: 14px;
+}
+
+footer {
+    border-top: 1px solid #a88758;
+    padding-top: 25px;
+    font-size: 14px;
+    color: #d7c3a4;
+}
+
+footer ul {
+    margin: 8px 0 30px 20px;
+}
+
+.bottom {
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    .spot {
+        grid-template-columns: 1fr;
+    }
+
+    .spot:nth-of-type(even) .photo {
+        order: 0;
+    }
+
+    .photo {
+        min-height: 210px;
+    }
+}
+/* 上方選單 */
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: transparent;
+}
+
+.site-nav a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 4px 16px;
+    border: 1px solid #a88758;
+}
+
+.site-nav a:hover {
+    background: rgba(166,108,56,.35);
+}
+
+.site-nav a.active {
+    border-width: 2px;
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 上方選單 -->
+<nav class="site-nav">
+    <a href="index.html#menu">首頁</a>
+    <a href="history.html">歷史與起源</a>
+    <a href="attractions.html">景點探索</a>
+    <a href="architecture.html">古蹟建築</a>
+    <a href="festival.html" class="active">節慶與民俗</a>
+    <a href="food.html">特色美食</a>
+    <a href="me.html">關於我</a>
+</nav>
+
+<div class="wrap">
+
+    <header>
+        <h1>節慶與民俗</h1>
+        <p>感受北港最熱鬧的傳統文化</p>
+    </header>
+
+    <nav class="spots">
+        <a href="#mazu">① 北港迎媽祖</a>
+        <a href="#cannon">② 炸轎與北港炮</a>
+        <a href="#float">③ 藝閣遊行</a>
+    </nav>
+
+    <main>
+
+        <article class="spot" id="mazu">
+            <div class="photo">
+                🏮
+                <img src="images/festival-01.jpg" alt="北港迎媽祖" onerror="this.remove()">
+            </div>
+            <div class="info">
+                <h2>① 北港迎媽祖｜三月瘋媽祖</h2>
+                <p>北港朝天宮每年農曆三月十九、二十日舉辦迎媽祖遶境活動，是北港最重要的年度民俗盛事之一。</p>
+                <p>活動期間，媽祖神轎會在地方街區巡行，沿途有各式陣頭、藝閣、花車及信徒隊伍參與。許多信徒也會準備供品與香案迎接媽祖，祈求平安順遂。</p>
+                <p>北港迎媽祖不僅是一場宗教活動，更是凝聚地方居民情感的重要傳統，因此也有「北港人的第二次過年」之稱。</p>
+                <p class="highlight-title">民俗亮點</p>
+                <ul class="tags">
+                    <li>遶境</li>
+                    <li>陣頭</li>
+                    <li>香案迎駕</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="spot" id="cannon">
+            <div class="photo">
+                🧨
+                <img src="images/festival-02.jpg" alt="炸轎與北港炮" onerror="this.remove()">
+            </div>
+            <div class="info">
+                <h2>② 炸轎與北港炮</h2>
+                <p>「炸轎」是北港迎媽祖活動中非常有特色的民俗文化。</p>
+                <p>在遶境過程中，信徒會於神轎經過時燃放大量鞭炮，以表達對媽祖的敬意及感謝。民間相信鞭炮炸得越旺，象徵越興旺，也寄託了祈求平安、財運與好運的心願。</p>
+                <p>北港炸轎的方式包含堆炮、網仔炮及犁炮等，是北港具有代表性的民俗特色。</p>
+                <p class="highlight-title">炸轎方式</p>
+                <ul class="tags">
+                    <li>堆炮</li>
+                    <li>網仔炮</li>
+                    <li>犁炮</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="spot" id="float">
+            <div class="photo">
+                🎭
+                <img src="images/festival-03.jpg" alt="藝閣遊行" onerror="this.remove()">
+            </div>
+            <div class="info">
+                <h2>③ 藝閣遊行</h2>
+                <p>藝閣是北港迎媽祖活動中極具特色的傳統民俗表演。</p>
+                <p>遊行時會設計裝飾華麗的藝閣車，讓小朋友裝扮成神話、歷史或民間故事中的人物，呈現不同的故事場景。</p>
+                <p>透過人物造型、場景設計與遊行表演，讓傳統故事以生動有趣的方式呈現在民眾面前，也展現北港傳統民俗藝術的魅力。</p>
+                <p class="highlight-title">表演亮點</p>
+                <ul class="tags">
+                    <li>人物造型</li>
+                    <li>花車場景</li>
+                    <li>傳統故事</li>
+                </ul>
+            </div>
+        </article>
+
+    </main>
+
+    <footer>
+        <p>資料來源：</p>
+        <ul>
+            <li>內政部－臺灣宗教文化地圖：北港朝天宮迎媽祖</li>
+            <li>國家文化記憶庫－北港朝天宮迎媽祖</li>
+            <li>北港朝天宮官方網站－迎媽祖</li>
+            <li>臺灣宗教百景－北港朝天宮迎媽祖</li>
+        </ul>
+    </footer>
+
+</div>
+
+</body>
+</html>

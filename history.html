@@ -1,0 +1,435 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>歷史與起源｜北港小鎮大冒險</title>
+
+<style>
+
+/* 全站基本設定 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #eee5d5;
+    color: #493629;
+    font-family: "Microsoft JhengHei", sans-serif;
+    line-height: 1.9;
+}
+
+/* 導覽列 */
+
+nav {
+    height: 70px;
+    background: #302219;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+}
+
+nav a {
+    color: #e8d4b1;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+nav .logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 頁面主視覺 */
+
+.hero {
+    height: 450px;
+    background:
+    linear-gradient(rgba(25,17,11,.45),
+    rgba(25,17,11,.55)),
+    url("images/historycover.jpg") center/cover no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff1d8;
+    padding: 20px;
+}
+
+.hero small {
+    letter-spacing: 5px;
+    color: #e5c58c;
+}
+
+.hero h1 {
+    font-size: 48px;
+    letter-spacing: 8px;
+    margin: 15px 0;
+}
+
+.hero p {
+    letter-spacing: 3px;
+}
+
+/* 介紹區 */
+
+.intro {
+    max-width: 900px;
+    margin: 80px auto 40px;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 30px;
+    color: #68442b;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #79634e;
+}
+
+/* 歷史時間軸 */
+
+.timeline {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 30px;
+    position: relative;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #b99a6a;
+}
+
+.event {
+    width: 50%;
+    padding: 25px 40px;
+    position: relative;
+}
+
+.event:nth-child(odd) {
+    margin-left: 0;
+    text-align: right;
+}
+
+.event:nth-child(even) {
+    margin-left: 50%;
+    text-align: left;
+}
+
+.event::before {
+    content: "";
+    position: absolute;
+    top: 40px;
+    width: 15px;
+    height: 15px;
+    background: #936c3c;
+    border: 4px solid #eee5d5;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.event:nth-child(odd)::before {
+    right: -10px;
+}
+
+.event:nth-child(even)::before {
+    left: -10px;
+}
+
+.event h2 {
+    color: #83572f;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.event img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.event p {
+    color: #6c5947;
+    text-align: justify;
+}
+
+/* 底部導覽 */
+
+.next {
+    background: #302219;
+    color: #f2dfc0;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.next h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.next a {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 35px;
+    border: 1px solid #c9a36a;
+    color: #f2dfc0;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.next a:hover {
+    background: #a47b49;
+}
+
+/* 頁尾 */
+
+footer {
+    background: #211811;
+    color: #bca98e;
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* 手機版 */
+
+@media(max-width:700px) {
+
+    .hero {
+        height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+        letter-spacing: 4px;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .event,
+    .event:nth-child(even),
+    .event:nth-child(odd) {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px 10px 35px 35px;
+        text-align: left;
+    }
+
+    .event:nth-child(odd)::before,
+    .event:nth-child(even)::before {
+        left: 0;
+        right: auto;
+    }
+
+    .event img {
+        height: 200px;
+    }
+
+}
+/* 上方選單 */
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: transparent;
+}
+
+.site-nav a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 4px 16px;
+    border: 1px solid #a88758;
+}
+
+.site-nav a:hover {
+    background: rgba(166,108,56,.35);
+}
+
+.site-nav a.active {
+    border-width: 2px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+	<!-- 導覽列 -->
+
+<nav>
+    <a href="index.html" class="logo">
+        北港小鎮大冒險
+    </a>
+	<a href="index.html">首頁</a>
+    <a href="history.html">歷史與起源</a>
+    <a href="attractions.html">景點探索</a>
+    <a href="architecture.html">古蹟建築</a>
+    <a href="festival.html">節慶與民俗</a>
+    <a href="food.html">特色美食</a>
+    <a href="me.html">關於我</a>
+	
+
+  
+</nav>
+	<!-- 上方選單 -->
+	
+
+
+
+
+
+<!-- 首頁主視覺 -->
+
+<header class="hero">
+
+    <small>CHAPTER 01 · HISTORY</small>
+
+    <h1>北港的前世今生</h1>
+
+    <p>一座小鎮，承載著數百年的故事</p>
+
+</header>
+
+
+<!-- 歷史簡介 -->
+
+<section class="intro">
+
+    <h2 class="section-title">
+        一起走進北港的歷史
+    </h2>
+
+    <p>
+        北港，這座位於雲林的小鎮，
+        從早期的河港聚落，到今日著名的媽祖信仰中心，
+        經歷了數百年的變遷。
+        讓我們沿著時間的軌跡，
+        一起探索北港的起源與發展。
+    </p>
+
+</section>
+
+
+<!-- 歷史時間軸 -->
+
+<section class="timeline">
+
+    <article class="event">
+
+        <h2>01｜從笨港到北港</h2>
+
+        <img src="images/history-01.jpg"
+             alt="北港早期河港歷史">
+
+        <p>
+            北港早期稱為「笨港」，
+            位於北港溪沿岸，是臺灣早期重要的河港聚落。
+            過去透過河道進行貨物運輸，
+            吸引商人與移民聚集，
+            逐漸發展成繁榮的商業市街。
+            後來隨著河道淤積及交通方式改變，
+            河港貿易逐漸衰退，
+            小鎮也開始轉變發展方向。
+        </p>
+
+    </article>
+
+
+    <article class="event">
+
+        <h2>02｜移民與聚落發展</h2>
+
+        <img src="images/history-02.jpg"
+             alt="早期移民與農業開墾">
+
+        <p>
+            早期漢人移民來到笨港一帶開墾，
+            隨著人口增加，
+            農業與商業活動逐漸興盛。
+            當地居民透過農產品交易、
+            生活用品買賣及傳統產業，
+            逐漸建立起具有地方特色的生活聚落，
+            也奠定了北港後續發展的基礎。
+        </p>
+
+    </article>
+
+
+    <article class="event">
+
+        <h2>03｜媽祖信仰與北港的興起</h2>
+
+        <img src="images/history-03.jpg"
+             alt="北港朝天宮">
+
+        <p>
+            清康熙年間，樹璧和尚從福建湄洲
+            恭請媽祖神像來臺，並於笨港一帶
+            建立天妃廟，後來逐漸發展為今日的
+            北港朝天宮。
+            隨著媽祖信仰興盛，
+            各地信徒前來參拜與進香，
+            也帶動了北港的商業、交通及文化發展，
+            使北港成為臺灣重要的媽祖信仰中心。
+        </p>
+
+    </article>
+
+</section>
+
+
+<!-- 下一站 -->
+
+<section class="next">
+
+    <h2>歷史探索完成！</h2>
+
+    <p>
+        北港的故事還沒結束，
+        下一站，繼續探索這座小鎮的魅力。
+    </p>
+
+    <a href="attractions.html">
+        前往景點探索 →
+    </a>
+
+</section>
+
+
+<!-- 頁尾 -->
+
+<footer>
+
+    北港小鎮大冒險 © 2026
+
+</footer>
+
+</body>
+</html>
+
+

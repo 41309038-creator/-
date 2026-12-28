@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北港小鎮大冒險</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #17130f;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ===== 首頁開場 ===== */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background:
+        linear-gradient(rgba(15,12,9,.48), rgba(15,12,9,.72)),
+        url("images/temple.jpg") center/cover no-repeat,
+        #292019;
+    perspective: 1200px;
+    overflow: hidden;
+    transition: opacity 1.5s ease;
+}
+
+/* 迷霧 */
+
+.fog {
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 20% 50%,
+        rgba(230,225,213,.30), transparent 45%),
+        radial-gradient(ellipse at 75% 40%,
+        rgba(220,215,205,.25), transparent 40%),
+        radial-gradient(ellipse at 50% 80%,
+        rgba(240,235,225,.24), transparent 45%);
+    filter: blur(35px);
+    animation: fogMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes fogMove {
+    from {
+        transform: translateX(-5%) translateY(2%);
+    }
+    to {
+        transform: translateX(8%) translateY(-3%);
+    }
+}
+
+/* 中央文字 */
+
+.intro-text {
+    position: absolute;
+    top: 17%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    z-index: 4;
+    text-shadow: 0 3px 15px #000;
+}
+
+.intro-text h1 {
+    font-size: clamp(32px, 5vw, 65px);
+    letter-spacing: 8px;
+    color: #f4dfb5;
+    margin-bottom: 20px;
+}
+
+.intro-text p {
+    font-size: 17px;
+    letter-spacing: 4px;
+    color: #eee1cb;
+}
+
+/* ===== 左右宮廟大門 ===== */
+
+.door {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 3;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(0,0,0,.15) 8px,
+            transparent 17px
+        ),
+        linear-gradient(
+            90deg,
+            #32130e,
+            #842d1e 25%,
+            #a7472d 50%,
+            #672016 85%,
+            #29100c
+        );
+    border: 9px solid #b58a48;
+    box-shadow: inset 0 0 30px #1c0905,
+                0 0 25px rgba(0,0,0,.8);
+    transition: transform 2s cubic-bezier(.7,0,.2,1);
+    backface-visibility: hidden;
+}
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 3px double #d6ae67;
+    box-shadow: inset 0 0 15px #260d08;
+}
+
+.door::after {
+    content: "";
+    position: absolute;
+    top: 15%;
+    bottom: 15%;
+    width: 65%;
+    left: 17%;
+    border: 5px solid #c49a56;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0 48px,
+            rgba(232,185,104,.25) 49px 52px
+        );
+    box-shadow: inset 0 0 20px #250b07;
+}
+
+.door-left {
+    left: 0;
+    transform-origin: left center;
+    border-right: 5px solid #e1bd77;
+}
+
+.door-right {
+    right: 0;
+    transform-origin: right center;
+    border-left: 5px solid #e1bd77;
+}
+
+/* 門把 */
+
+.door-handle {
+    position: absolute;
+    top: 48%;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f6d77e, #8e5c1e);
+    border: 3px solid #e8c57b;
+    z-index: 4;
+}
+
+.door-left .door-handle {
+    right: 12%;
+}
+
+.door-right .door-handle {
+    left: 12%;
+}
+
+/* 門開啟 */
+
+.intro.open .door-left {
+    transform: rotateY(-105deg);
+}
+
+.intro.open .door-right {
+    transform: rotateY(105deg);
+}
+
+.intro.open .intro-text,
+.intro.open .start-btn {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 開門按鈕 */
+
+.start-btn {
+    position: absolute;
+    z-index: 5;
+    top: 62%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 40px;
+    background: rgba(103,49,25,.85);
+    border: 1px solid #d7b77d;
+    color: #f8e8c9;
+    font-size: 18px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.start-btn:hover {
+    background: #a66c38;
+    box-shadow: 0 0 25px #d8a95b;
+}
+
+/* ===== 進入主頁 ===== */
+
+.main-page {
+    min-height: 100vh;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s;
+    background:
+        linear-gradient(rgba(25,17,11,.65), rgba(25,17,11,.85)),
+        url("images/temple.jpg") center/cover fixed;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.main-page.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.main-page h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    color: #f0d4a2;
+    letter-spacing: 8px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #e2c9a1;
+    letter-spacing: 4px;
+    margin-bottom: 60px;
+}
+
+/* 五大探索卡片 */
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 190px;
+    padding: 25px;
+    text-decoration: none;
+    color: #f6e7ce;
+    background: rgba(58,37,24,.85);
+    border: 1px solid #a88758;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(126,77,42,.95);
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+.card span {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #d7c3a4;
+}
+
+@media(max-width: 700px) {
+    .menu {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .intro-text h1 {
+        letter-spacing: 3px;
+    }
+}
+
+@media(max-width: 450px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 開場畫面 -->
+
+<section class="intro" id="intro">
+
+    <div class="fog"></div>
+
+    <div class="intro-text">
+        <h1>北港小鎮大冒險</h1>
+        <p>迷霧散去，故事即將展開</p>
+    </div>
+
+    <div class="door door-left">
+        <div class="door-handle"></div>
+    </div>
+
+    <div class="door door-right">
+        <div class="door-handle"></div>
+    </div>
+
+    <button class="start-btn" onclick="openDoor()">
+        推開大門，開始探索
+    </button>
+
+</section>
+
+<!-- 主頁畫面 -->
+
+<main class="main-page" id="mainPage">
+
+    <h1>北港小鎮大冒險</h1>
+
+    <p class="subtitle">
+        一起走進北港，探索小鎮的故事
+    </p>
+
+    <div class="menu">
+
+        <a href="history.html" class="card">
+            <span>🏮</span>
+            <h2>歷史與起源</h2>
+            <p>穿越時光，認識北港的故事</p>
+        </a>
+
+        <a href="attractions.html" class="card">
+            <span>🧭</span>
+            <h2>景點探索</h2>
+            <p>發現北港不一樣的風景</p>
+        </a>
+
+        <a href="architecture.html" class="card">
+            <span>🏯</span>
+            <h2>古蹟建築</h2>
+            <p>欣賞傳統建築之美</p>
+        </a>
+
+        <a href="festival.html" class="card">
+            <span>🎐</span>
+            <h2>節慶與民俗</h2>
+            <p>感受北港的熱鬧與文化</p>
+        </a>
+
+        <a href="food.html" class="card">
+            <span>🍡</span>
+            <h2>特色美食</h2>
+            <p>用味蕾探索北港</p>
+        </a>
+		 <a href="me.html" class="card">
+            <span>🐬</span>
+            <h2>關於我</h2>
+            <p>作者234</p>
+        </a>
+
+
+    </div>
+
+</main>
+
+<script>
+	if (location.hash === "#menu") {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("mainPage").classList.add("show");
+}
+
+function openDoor() {
+
+    const intro = document.getElementById("intro");
+    const mainPage = document.getElementById("mainPage");
+    const button = document.querySelector(".start-btn");
+
+    button.disabled = true;
+
+    intro.classList.add("open");
+
+    setTimeout(function() {
+        intro.style.opacity = "0";
+        mainPage.classList.add("show");
+    }, 1300);
+
+    setTimeout(function() {
+        intro.style.display = "none";
+        document.body.style.overflowY = "auto";
+    }, 2800);
+
+}
+
+</script>
+
+</body>
+</html>
+
